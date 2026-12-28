@@ -171,13 +171,40 @@ button:hover {
 
     </div>
 </main>
+
 <script>
 function loginUser(event) {
-    event.preventDefault();
+  event.preventDefault();
 
+  // Mee input boxes IDs "username" / "email" / "name" edo okati automatic ga teesukuntundi
+  const usernameInput = document.getElementById("username") || document.getElementById("email") || document.getElementById("name");
+  const username = usernameInput ? usernameInput.value.trim() : "";
+  const password = document.getElementById("password").value.trim();
+
+  // Empty fields check
+  if (!username || !password) {
+    alert("Dayachesi Username mariyu Password enter cheyyandi!");
+    return;
+  }
+
+  // 1. Register ayina users list ni localStorage nundi teesukovali
+  const users = JSON.parse(localStorage.getItem("users")) || [];
+
+  // 2. Username & Password match avthunnaya ani check cheyyadam
+  const validUser = users.find(
+    u => u.username.toLowerCase() === username.toLowerCase() && u.password === password
+  );
+
+  if (validUser) {
+    // 3. Match ayithe matrame login chesi home.html ki pampadam
+    localStorage.setItem("loggedInUser", JSON.stringify(validUser));
+    alert("Login successful!");
     window.location.href = "./home.html";
+  } else {
+    // 4. Match avvakapothe stop cheyyadam
+    alert("Invalid username or password! Account lekapothe mundu Create Account cheyyandi.");
+  }
 }
 </script>
-
 </body>
 </html>
