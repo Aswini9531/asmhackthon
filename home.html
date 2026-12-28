@@ -1,144 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EcoCampus Dashboard</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-}
-
 body {
-    background: #f0f7ee;
-    color: #244b32;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef6ed;
+    color: #245c38;
 }
-
 nav {
     background: #245c38;
     color: white;
-    padding: 20px 6%;
+    padding: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
-
-nav h2 {
-    font-size: 26px;
-}
-
 nav a {
     color: white;
-    text-decoration: none;
-    background: #ffffff25;
-    padding: 10px 18px;
-    border-radius: 8px;
 }
-
 .hero {
     text-align: center;
-    padding: 65px 20px;
-    background: linear-gradient(135deg, #d9efcf, #a9d6a1);
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #c8e6c0, #e8f5e3);
 }
-
-.hero h1 {
-    font-size: 42px;
-    margin-bottom: 15px;
-}
-
-.hero p {
-    font-size: 18px;
-    line-height: 1.6;
-}
-
 .container {
-    max-width: 1200px;
+    max-width: 1000px;
     margin: auto;
-    padding: 30px 20px;
+    padding: 25px;
 }
-
-.section-title {
-    text-align: center;
-    margin-bottom: 25px;
-    font-size: 28px;
-}
-
-.stats, .features {
+.grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
 }
-
 .card {
     background: white;
+    padding: 30px;
     border-radius: 18px;
-    padding: 25px;
     text-align: center;
-    box-shadow: 0 5px 18px #00000012;
+    text-decoration: none;
+    color: #245c38;
+    box-shadow: 0 5px 15px #00000015;
     transition: 0.3s;
 }
-
 .card:hover {
     transform: translateY(-5px);
-}
-
-.card h2 {
-    color: #287443;
-    margin: 10px 0;
-}
-
-.card p {
-    color: #526759;
-    line-height: 1.5;
-}
-
-.icon {
-    font-size: 42px;
-}
-
-button {
-    background: #287443;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 12px 20px;
-    margin-top: 15px;
-    cursor: pointer;
-    font-size: 15px;
-}
-
-button:hover {
-    background: #194c2b;
-}
-
-.tip {
-    margin-top: 35px;
     background: #dcefd4;
-    padding: 25px;
-    border-radius: 15px;
-    text-align: center;
 }
-
-footer {
-    background: #245c38;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    margin-top: 30px;
+.icon {
+    font-size: 45px;
 }
-
-@media (max-width: 600px) {
-    .hero h1 {
-        font-size: 30px;
-    }
-
-    nav h2 {
-        font-size: 20px;
-    }
+h2 {
+    text-align: center;
 }
 </style>
 </head>
@@ -152,153 +69,34 @@ footer {
 
 <section class="hero">
     <h1>Welcome to EcoCampus</h1>
-    <p>
-        Smart Students. Green Campus.<br>
-        Together, let's build a sustainable future.
-    </p>
+    <p>Smart Students. Green Campus.</p>
 </section>
 
 <div class="container">
+    <h2>Campus Dashboard</h2>
 
-    <h2 class="section-title">Campus Overview</h2>
+    <div class="grid">
 
-    <div class="stats">
-<div class="card">
-    <div class="icon">♻️</div>
-    <h2>Waste Management</h2>
-    <p>Promote proper waste segregation and recycling.</p>
-    <button onclick="openComplaint('Waste Management')">
-        Raise Complaint
-    </button>
-</div>
-      
+        <a class="card" href="complaint.html">
+            <div class="icon">📝</div>
+            <h3>Register Complaint</h3>
+            <p>Submit a campus complaint.</p>
+        </a>
 
-        <div class="card">
-            <div class="icon">♻️</div>
-            <h2>0</h2>
-            <p>Recycling Reports</p>
-        </div>
+        <a class="card" href="report.html">
+            <div class="icon">📋</div>
+            <h3>Report Issue</h3>
+            <p>Report environmental problems.</p>
+        </a>
 
-        <div class="card">
-            <div class="icon">🏆</div>
-            <h2>0</h2>
-            <p>Eco Points</p>
-        </div>
+        <a class="card" href="admin.html">
+            <div class="icon">👨‍💼</div>
+            <h3>Administration</h3>
+            <p>View registered complaints and reports.</p>
+        </a>
 
     </div>
-
 </div>
 
-<div class="container">
-
-    <h2 class="section-title">EcoCampus Features</h2>
-
-    <div class="features">
-
-        <div class="card">
-            <div class="icon">♻️</div>
-            <h2>Waste Management</h2>
-            <p>Promote proper waste segregation and recycling.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">💧</div>
-            <h2>Water Conservation</h2>
-            <p>Help reduce water wastage on campus.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">⚡</div>
-            <h2>Energy Saving</h2>
-            <p>Encourage responsible electricity usage.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🌳</div>
-            <h2>Green Activities</h2>
-            <p>Participate in tree planting and campus cleaning.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🏆</div>
-            <h2>Eco Rewards</h2>
-            <p>Recognize sustainable student activities.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">📊</div>
-            <h2>Impact Tracker</h2>
-            <p>Monitor campus sustainability progress.</p>
-        </div>
-
-    </div>
-
-</div>
-
-<div class="container">
-    <div class="tip">
-        <h2>🌿 Eco Tip</h2>
-        <p>Switch off lights and fans when not in use.</p>
-    </div>
-</div>
-
-<footer>
-    <p>© 2026 EcoCampus | Green Campus Initiative</p>
-</footer>
-<dialog id="complaintBox">
-    <form id="complaintForm">
-        <h2 id="complaintTitle">Raise Complaint</h2>
-
-        <p>Location</p>
-        <input id="location" placeholder="Enter campus location"
-               required>
-
-        <p>Complaint details</p>
-        <textarea id="details" placeholder="Describe the problem"
-                  required></textarea>
-
-        <button type="submit">Submit Complaint</button>
-        <button type="button" onclick="closeComplaint()">
-            Cancel
-        </button>
-    </form>
-</dialog>
-
-<script>
-let category = "";
-
-function openComplaint(type) {
-    category = type;
-    document.getElementById("complaintTitle").textContent =
-        type + " Complaint";
-    document.getElementById("complaintBox").showModal();
-}
-
-function closeComplaint() {
-    document.getElementById("complaintBox").close();
-}
-
-document.getElementById("complaintForm")
-.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const complaint = {
-        category: category,
-        location: document.getElementById("location").value,
-        details: document.getElementById("details").value
-    };
-
-    const reports = JSON.parse(
-        localStorage.getItem("ecoReports") || "[]"
-    );
-
-    reports.push(complaint);
-    localStorage.setItem("ecoReports", JSON.stringify(reports));
-
-    alert("Complaint submitted successfully!");
-    this.reset();
-    closeComplaint();
-});
-</script>
 </body>
 </html>
