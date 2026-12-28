@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration Dashboard</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #eef6ed;
+    color: #245c38;
+    padding: 20px;
+}
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000015;
+}
+button {
+    background: #245c38;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>👨‍💼 Administration Dashboard</h1>
+
+<a href="home.html">← Back to Dashboard</a>
+
+<h2>Registered Complaints</h2>
+<div id="complaints"></div>
+
+<h2>Registered Reports</h2>
+<div id="reports"></div>
+
+<script>
+function displayRecords(key) {
+    const records = JSON.parse(
+        localStorage.getItem(key) || "[]"
+    );
+
+    const container = document.getElementById(key);
+
+    if (records.length === 0) {
+        container.textContent = "No records submitted.";
+        return;
+    }
+
+    records.forEach((record, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const fields = [
+            "Name: " + record.name,
+            "Category: " + record.category,
+            "Location: " + record.location,
+            "Details: " + record.details,
+            "Status: " + record.status
+        ];
+
+        fields.forEach(field => {
+            const p = document.createElement("p");
+            p.textContent = field;
+            card.appendChild(p);
+        });
+
+        if (record.status !== "Resolved") {
+            const button = document.createElement("button");
+            button.textContent = "Mark as Resolved";
+
+            button.onclick = function() {
+                records[index].status = "Resolved";
+                localStorage.setItem(
+                    key, JSON.stringify(records)
+                );
+                location.reload();
+            };
+
+            card.appendChild(button);
+        }
+
+        container.appendChild(card);
+    });
+}
+
+displayRecords("complaints");
+displayRecords("reports");
+</script>
+
+</body>
+</html>
