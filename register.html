@@ -170,17 +170,16 @@ button:hover {
 
     </section>
 </main>
+
 <script>
 function registerUser(event) {
     event.preventDefault();
 
     const password = document.getElementById("password").value;
     const confirm = document.getElementById("confirm").value;
-    const message = document.getElementById("message");
 
     if (password !== confirm) {
-        message.style.color = "red";
-        message.textContent = "Passwords do not match!";
+        alert("Passwords do not match!");
         return;
     }
 
@@ -188,7 +187,6 @@ function registerUser(event) {
     window.location.href = "./home.html";
 }
 </script>
-
     
 </body>
 </html>
