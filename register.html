@@ -192,6 +192,12 @@ document.getElementById("registerForm")
         "Details validated. Account storage will be connected next.";
 });
 </script>
-
+<script>
+function registerUser(event) {
+    event.preventDefault();
+    alert("Registration Successful!");
+    window.location.href = "login.html";
+}
+</script>
 </body>
 </html>
