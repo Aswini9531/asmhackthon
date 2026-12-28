@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register Complaint</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #e8f5e3;
+    color: #245c38;
+}
+form {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+}
+input, select, textarea, button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    box-sizing: border-box;
+}
+button {
+    background: #245c38;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<form id="complaintForm">
+
+<h2>📝 Register Complaint</h2>
+
+<input id="student" placeholder="Student Name" required>
+
+<select id="category" required>
+    <option value="">Select Category</option>
+    <option>Waste Management</option>
+    <option>Water Leakage</option>
+    <option>Electricity</option>
+    <option>Campus Cleanliness</option>
+    <option>Other</option>
+</select>
+
+<input id="location" placeholder="Campus Location" required>
+
+<textarea id="details"
+placeholder="Describe your complaint" required></textarea>
+
+<button type="submit">Submit Complaint</button>
+
+<a href="home.html">← Back to Dashboard</a>
+
+</form>
+
+<script>
+document.getElementById("complaintForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const complaints = JSON.parse(
+        localStorage.getItem("complaints") || "[]"
+    );
+
+    complaints.push({
+        name: document.getElementById("student").value,
+        category: document.getElementById("category").value,
+        location: document.getElementById("location").value,
+        details: document.getElementById("details").value,
+        status: "Pending"
+    });
+
+    localStorage.setItem(
+        "complaints", JSON.stringify(complaints)
+    );
+
+    alert("Complaint saved successfully!");
+    this.reset();
+});
+</script>
+
+</body>
+</html>
