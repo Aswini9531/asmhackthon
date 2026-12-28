@@ -176,7 +176,7 @@ function registerUser(event) {
   event.preventDefault();
 
   // Note: Mee username input box id "username" kakapothe (e.g., "name" or "email"), ikkada aa id name marchandi
-  const usernameInput = document.getElementById("username") || document.getElementById("name") || document.getElementById("email");
+  const usernameInput = document.getElementById("email") || document.querySelector('input[type="email"]');
   const username = usernameInput ? usernameInput.value.trim() : "";
   const password = document.getElementById("password").value.trim();
   const confirm = document.getElementById("confirm").value.trim();
