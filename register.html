@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Register | EcoCampus</title>
-<form onsubmit="registerUser(event)">
+
 <style>
 * {
     box-sizing: border-box;
@@ -132,8 +132,7 @@ button:hover {
             Join the Green Campus community
         </p>
 
-        <form id="registerForm">
-
+        <form id="registerForm" onsubmit="registerUser(event)">
             <label for="name">Full Name</label>
             <input type="text" id="name"
                    placeholder="Enter your name" required>
@@ -171,10 +170,8 @@ button:hover {
 
     </section>
 </main>
-
 <script>
-document.getElementById("registerForm")
-.addEventListener("submit", function(event) {
+function registerUser(event) {
     event.preventDefault();
 
     const password = document.getElementById("password").value;
@@ -183,22 +180,15 @@ document.getElementById("registerForm")
 
     if (password !== confirm) {
         message.style.color = "red";
-        message.textContent = "Passwords do not match.";
+        message.textContent = "Passwords do not match!";
         return;
     }
 
-    message.style.color = "#166534";
-    message.textContent =
-        "Details validated. Account storage will be connected next.";
-});
-</script>
-
-<script>
-function registerUser(event) {
-    event.preventDefault();
-    alert("Account created successfully!");
+    alert("Registration successful!");
     window.location.href = "./home.html";
 }
 </script>
+
+    
 </body>
 </html>
