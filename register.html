@@ -173,18 +173,48 @@ button:hover {
 
 <script>
 function registerUser(event) {
-    event.preventDefault();
+  event.preventDefault();
 
-    const password = document.getElementById("password").value;
-    const confirm = document.getElementById("confirm").value;
+  // Note: Mee username input box id "username" kakapothe (e.g., "name" or "email"), ikkada aa id name marchandi
+  const usernameInput = document.getElementById("username") || document.getElementById("name") || document.getElementById("email");
+  const username = usernameInput ? usernameInput.value.trim() : "";
+  const password = document.getElementById("password").value.trim();
+  const confirm = document.getElementById("confirm").value.trim();
 
-    if (password !== confirm) {
-        alert("Passwords do not match!");
-        return;
-    }
+  // 1. Password & Confirm Password match check (mee old check)
+  if (password !== confirm) {
+    alert("Passwords do not match!");
+    return;
+  }
 
-    alert("Registration successful!");
-    window.location.href = "./home.html";
+  // 2. Existing users ni localStorage nundi teesukovali
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  // 3. Username duplicate check
+  const usernameExists = users.some(
+    u => u.username.toLowerCase() === username.toLowerCase()
+  );
+  if (usernameExists) {
+    alert("Ee username already undi! Vere username try cheyyandi.");
+    return;
+  }
+
+  // 4. Password duplicate check
+  const passwordExists = users.some(u => u.password === password);
+  if (passwordExists) {
+    alert("Ee password already vere account ki undi! Kotha password ivvandi.");
+    return;
+  }
+
+  // 5. Kotha account save cheyyadam
+  users.push({
+    username: username,
+    password: password
+  });
+  localStorage.setItem("users", JSON.stringify(users));
+
+  alert("Registration successful! Ippudu login avvandi.");
+  window.location.href = "./login.html";
 }
 </script>
     
