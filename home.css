@@ -125,6 +125,46 @@ footer {
     .home-hero {
         flex-direction: column;
     }
+ header nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+header nav a {
+    text-decoration: none;
+    color: #14532d;
+    font-weight: bold;
+}
+
+header nav a:hover {
+    color: #16a34a;
+}
+
+header nav .login-btn {
+    background: #166534;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 30px;
+}
+
+header nav .login-btn:hover {
+    background: #15803d;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    header nav {
+        justify-content: center;
+        gap: 12px;
+    }
+}   
 
     .categories {
         grid-template-columns: repeat(2, 1fr);
