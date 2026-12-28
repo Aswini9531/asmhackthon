@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report Issue</title>
+<style>
+body {
+    font-family: Arial;
+    background: #e8f5e3;
+    color: #245c38;
+}
+form {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+}
+input, select, textarea, button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    box-sizing: border-box;
+}
+button {
+    background: #245c38;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<form id="reportForm">
+
+<h2>📋 Report Environmental Issue</h2>
+
+<input id="student" placeholder="Student Name" required>
+
+<select id="category" required>
+    <option value="">Select Issue</option>
+    <option>Plastic Waste</option>
+    <option>Water Wastage</option>
+    <option>Energy Wastage</option>
+    <option>Tree Damage</option>
+    <option>Other</option>
+</select>
+
+<input id="location" placeholder="Issue Location" required>
+
+<textarea id="details"
+placeholder="Describe the issue" required></textarea>
+
+<button type="submit">Submit Report</button>
+
+<a href="home.html">← Back to Dashboard</a>
+
+</form>
+
+<script>
+document.getElementById("reportForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const reports = JSON.parse(
+        localStorage.getItem("reports") || "[]"
+    );
+
+    reports.push({
+        name: document.getElementById("student").value,
+        category: document.getElementById("category").value,
+        location: document.getElementById("location").value,
+        details: document.getElementById("details").value,
+        status: "Pending"
+    });
+
+    localStorage.setItem(
+        "reports", JSON.stringify(reports)
+    );
+
+    alert("Report saved successfully!");
+    this.reset();
+});
+</script>
+
+</body>
+</html>
