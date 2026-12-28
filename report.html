@@ -58,21 +58,26 @@ placeholder="Describe the issue" required></textarea>
 <a href="home.html">← Back to Dashboard</a>
 
 </form>
-
 <script>
 document.getElementById("reportForm")
 .addEventListener("submit", function(e) {
     e.preventDefault();
 
+    const studentName = document.getElementById("student").value;
+    const category = document.getElementById("category").value;
+    const location = document.getElementById("location").value;
+    const details = document.getElementById("details").value;
+
+    // 1. Report ni save cheyyadam (old code)
     const reports = JSON.parse(
         localStorage.getItem("reports") || "[]"
     );
 
     reports.push({
-        name: document.getElementById("student").value,
-        category: document.getElementById("category").value,
-        location: document.getElementById("location").value,
-        details: document.getElementById("details").value,
+        name: studentName,
+        category: category,
+        location: location,
+        details: details,
         status: "Pending"
     });
 
@@ -80,10 +85,50 @@ document.getElementById("reportForm")
         "reports", JSON.stringify(reports)
     );
 
+    // 2. Admin & Category Worker ki Notifications pampadam (new code)
+    sendNotifications(category, location, details);
+
     alert("Report saved successfully!");
     this.reset();
 });
+
+function sendNotifications(category, location, details) {
+    let notifications = JSON.parse(localStorage.getItem("ecoNotifications")) || [];
+
+    // Mee dropdown lo unna exact categories
+    const workerMap = {
+        "Plastic Waste": "Plastic Waste Worker",
+        "Water Wastage": "Water Worker",
+        "Energy Wastage": "Electricity Worker",
+        "Tree Damage": "Garden Worker",
+        "Other": "General Worker"
+    };
+
+    const assignedWorker = workerMap[category] || "General Worker";
+    const timeNow = new Date().toLocaleString();
+
+    // Admin ki notification
+    notifications.unshift({
+        id: Date.now() + 1,
+        target: "Admin",
+        message: `New ${category} complaint at ${location}: ${details}`,
+        time: timeNow,
+        read: false
+    });
+
+    // Category Worker ki notification
+    notifications.unshift({
+        id: Date.now() + 2,
+        target: assignedWorker,
+        message: `Action required (${category}) at ${location}: ${details}`,
+        time: timeNow,
+        read: false
+    });
+
+    localStorage.setItem("ecoNotifications", JSON.stringify(notifications));
+}
 </script>
+
 
 </body>
 </html>
