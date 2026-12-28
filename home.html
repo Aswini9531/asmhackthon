@@ -245,6 +245,60 @@ footer {
 <footer>
     <p>© 2026 EcoCampus | Green Campus Initiative</p>
 </footer>
+<dialog id="complaintBox">
+    <form id="complaintForm">
+        <h2 id="complaintTitle">Raise Complaint</h2>
 
+        <p>Location</p>
+        <input id="location" placeholder="Enter campus location"
+               required>
+
+        <p>Complaint details</p>
+        <textarea id="details" placeholder="Describe the problem"
+                  required></textarea>
+
+        <button type="submit">Submit Complaint</button>
+        <button type="button" onclick="closeComplaint()">
+            Cancel
+        </button>
+    </form>
+</dialog>
+
+<script>
+let category = "";
+
+function openComplaint(type) {
+    category = type;
+    document.getElementById("complaintTitle").textContent =
+        type + " Complaint";
+    document.getElementById("complaintBox").showModal();
+}
+
+function closeComplaint() {
+    document.getElementById("complaintBox").close();
+}
+
+document.getElementById("complaintForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const complaint = {
+        category: category,
+        location: document.getElementById("location").value,
+        details: document.getElementById("details").value
+    };
+
+    const reports = JSON.parse(
+        localStorage.getItem("ecoReports") || "[]"
+    );
+
+    reports.push(complaint);
+    localStorage.setItem("ecoReports", JSON.stringify(reports));
+
+    alert("Complaint submitted successfully!");
+    this.reset();
+    closeComplaint();
+});
+</script>
 </body>
 </html>
