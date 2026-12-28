@@ -1,134 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoCampus</title>
 
-    <title>EcoCampus | Green Campus</title>
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="home.css">
-    <script defer src="script.js"></script>
-    
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #d1fae5, #f0fdf4);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    width: 90%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px #14532d25;
+}
+
+.logo {
+    font-size: 60px;
+}
+
+h1 {
+    color: #166534;
+    font-size: 38px;
+    margin: 10px 0;
+}
+
+p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.btn {
+    display: block;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.login {
+    background: #166534;
+    color: white;
+}
+
+.register {
+    background: white;
+    color: #166534;
+    border: 2px solid #166534;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #16653430;
+}
+</style>
 </head>
 
-<body data-page="index" class="home">
-    <a href="./login.html" style="background:#166534; color:white; padding:12px 24px; border-radius:30px; text-decoration:none; font-weight:bold;">
-  Login
-</a>
-<header>
-    <a class="brand" href="index.html">
-        🌿 EcoCampus
+<body>
+
+<div class="container">
+
+    <div class="logo">🌿</div>
+
+    <h1>EcoCampus</h1>
+
+    <p>Smart Campus Sustainability<br>
+       Management System</p>
+
+    <a href="register.html" class="btn register">
+        Create Account
     </a>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="report.html">Report Issue</a>
-        <a href="reports.html">Track Reports</a>
-        <a href="suggestions.html">Suggestions</a>
+    <a href="login.html" class="btn login">
+        Login
+    </a>
 
-        <a href="login.html" class="login-btn">
-            Login
-        </a>
-    </nav>
-</header>
-
-
-<main>
-
-    <div id="error" role="alert" hidden></div>
-
-    <section class="home-hero">
-
-        <div class="hero-copy">
-
-            <span class="eyebrow">
-                SMART CAMPUS · SUSTAINABILITY
-            </span>
-
-            <h1>
-                A greener campus<br>
-                starts <em>with us.</em>
-            </h1>
-
-            <p>
-                Report water leaks, electricity wastage,
-                waste disposal and green space issues.
-                Track resolutions for a cleaner campus.
-            </p>
-
-            <div class="actions">
-
-                <a class="btn" href="report.html">
-                    Report an issue →
-                </a>
-
-                <a class="btn secondary" href="reports.html">
-                    Track reports
-                </a>
-
-            </div>
-        </div>
-
-        <div class="hero-art">
-            <img src="campus.svg"
-                 alt="Green campus illustration">
-        </div>
-
-    </section>
-
-    <section>
-
-        <h2>Environmental Issues</h2>
-
-        <div class="categories">
-
-            <a href="report.html">
-                💧 Water Leakage →
-            </a>
-
-            <a href="report.html">
-                💡 Electricity Wastage →
-            </a>
-
-            <a href="report.html">
-                ♻ Waste Management →
-            </a>
-
-            <a href="report.html">
-                🌳 Green Spaces →
-            </a>
-
-        </div>
-
-    </section>
-
-    <section class="mission">
-
-        <div>
-            <h2>Our Mission</h2>
-
-            <p>
-                Build a sustainable campus by helping
-                students and faculty report environmental
-                issues and track their resolution.
-            </p>
-        </div>
-
-        <a class="btn secondary"
-           href="suggestions.html">
-            View Suggestions
-        </a>
-
-    </section>
-
-</main>
-
-<footer>
-    EcoCampus · Smart Campus Sustainability
-    Management System
-</footer>
+</div>
 
 </body>
 </html>
