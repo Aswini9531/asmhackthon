@@ -93,6 +93,205 @@ h2 {
 
     </div>
 </div>
+<style>
+#analytics {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+    color: #245c38;
+    font-family: Arial, sans-serif;
+}
+#analytics .summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+}
+#analytics .stat {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+#analytics .stat strong {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+#analytics input, #analytics select {
+    padding: 12px;
+    border: 1px solid #9ab39e;
+    border-radius: 8px;
+    font-size: 16px;
+    max-width: 100%;
+}
+#analytics .record {
+    background: white;
+    padding: 16px;
+    margin: 10px 0;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+#analytics .bar {
+    height: 16px;
+    background: #dce8dc;
+    border-radius: 8px;
+    overflow: hidden;
+}
+#analytics .bar div {
+    height: 100%;
+    background: #287443;
+}
+</style>
 
+<section id="analytics">
+    <h2>Dashboard &amp; Analytics</h2>
+
+    <div class="summary">
+        <div class="stat">
+            <strong id="totalCount">0</strong>
+            Total issues
+        </div>
+        <div class="stat">
+            <strong id="pendingCount">0</strong>
+            Pending
+        </div>
+        <div class="stat">
+            <strong id="resolvedCount">0</strong>
+            Resolved
+        </div>
+    </div>
+
+    <h3>Category-wise statistics</h3>
+    <div id="categoryChart"></div>
+
+    <h2>Search &amp; Filter Reports</h2>
+    <input id="reportSearch" placeholder="Search reports">
+    <input id="locationFilter" placeholder="Filter by location">
+
+    <select id="categoryFilter">
+        <option value="">All categories</option>
+    </select>
+
+    <select id="statusFilter">
+        <option value="">All statuses</option>
+        <option>Pending</option>
+        <option>Resolved</option>
+    </select>
+
+    <div id="reportResults" aria-live="polite"></div>
+
+    <h2>Sustainability Suggestions</h2>
+    <div class="record">
+        <h3>💧 Save Water</h3>
+        <p>Report leaking taps and close taps after use.</p>
+    </div>
+    <div class="record">
+        <h3>⚡ Save Electricity</h3>
+        <p>Switch off lights and fans when classrooms are empty.</p>
+    </div>
+    <div class="record">
+        <h3>🌿 Reduce Pollution</h3>
+        <p>Use separate waste bins and avoid single-use plastic.</p>
+    </div>
+</section>
+
+<script>
+(function () {
+    function readRecords(key) {
+        try {
+            const data = JSON.parse(localStorage.getItem(key) || "[]");
+            return Array.isArray(data) ? data : [];
+        } catch {
+            return [];
+        }
+    }
+
+    const records = [
+        ...readRecords("complaints"),
+        ...readRecords("reports")
+    ];
+
+    const statusOf = r => r.status === "Resolved"
+        ? "Resolved" : "Pending";
+
+    const categoryOf = r => r.category || "Other";
+    const el = id => document.getElementById(id);
+
+    const resolved = records.filter(
+        r => statusOf(r) === "Resolved"
+    ).length;
+
+    el("totalCount").textContent = records.length;
+    el("resolvedCount").textContent = resolved;
+    el("pendingCount").textContent = records.length - resolved;
+
+    const counts = new Map();
+
+    records.forEach(r => {
+        const category = categoryOf(r);
+        counts.set(category, (counts.get(category) || 0) + 1);
+    });
+
+    if (counts.size === 0) {
+        el("categoryChart").textContent = "No reports yet.";
+    }
+
+    counts.forEach((count, category) => {
+        el("categoryFilter").add(new Option(category, category));
+
+        const label = document.createElement("p");
+        label.textContent = category + " — " + count;
+
+        const bar = document.createElement("div");
+        bar.className = "bar";
+
+        const fill = document.createElement("div");
+        fill.style.width = (count / records.length * 100) + "%";
+
+        bar.appendChild(fill);
+        el("categoryChart").append(label, bar);
+    });
+
+    function renderReports() {
+        const query = el("reportSearch").value.toLowerCase();
+        const location = el("locationFilter").value.toLowerCase();
+        const category = el("categoryFilter").value;
+        const status = el("statusFilter").value;
+
+        const matches = records.filter(r => {
+            const searchable = [
+                categoryOf(r), r.location, r.details
+            ].join(" ").toLowerCase();
+
+            return searchable.includes(query)
+                && String(r.location || "").toLowerCase().includes(location)
+                && (!category || categoryOf(r) === category)
+                && (!status || statusOf(r) === status);
+        });
+
+        const results = el("reportResults");
+        results.replaceChildren();
+
+        if (!matches.length) {
+            results.textContent = "No matching reports.";
+            return;
+        }
+
+        matches.forEach(r => {
+            const card = document.createElement("div");
+            card.className = "record";
+            card.textContent =
+                categoryOf(r) + " | " + (r.location || "Unknown location")
+                + " | " + statusOf(r) + " — " + (r.details || "");
+            results.appendChild(card);
+        });
+    }
+
+    ["reportSearch", "locationFilter", "categoryFilter", "statusFilter"]
+        .forEach(id => el(id).addEventListener("input", renderReports));
+
+    renderReports();
+})();
+</script>
 </body>
 </html>
